@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BreezeScript — Documentation</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0d1117;
+  --bg-alt: #161b22;
+  --bg-card: #1c2128;
+  --border: #30363d;
+  --border-light: #21262d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-dim: #6e7681;
+  --accent: #58a6ff;
+  --accent-hover: #79c0ff;
+  --accent-dim: #1f6feb;
+  --green: #3fb950;
+  --orange: #d29922;
+  --red: #f85149;
+  --purple: #bc8cff;
+  --cyan: #56d4dd;
+  --code-bg: #151b23;
+  --nav-width: 280px;
+  --header-height: 56px;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  z-index: 100;
+  gap: 12px;
+}
+
+.header-logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-logo span {
+  background: linear-gradient(135deg, var(--cyan), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-version {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--accent-dim);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-download:hover {
+  background: var(--accent);
+}
+
+.btn-download svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-menu {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Layout */
+.wrapper {
+  display: flex;
+  padding-top: var(--header-height);
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  bottom: 0;
+  width: var(--nav-width);
+  background: var(--bg-alt);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 16px 0;
+  z-index: 50;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.sidebar-section {
+  margin-bottom: 4px;
+}
+
+.sidebar-category {
+  padding: 8px 20px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-dim);
+}
+
+.sidebar-link {
+  display: block;
+  padding: 5px 20px 5px 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: all 0.15s;
+  border-left: 2px solid transparent;
+  line-height: 1.5;
+}
+
+.sidebar-link:hover {
+  color: var(--text);
+  background: rgba(88, 166, 255, 0.05);
+}
+
+.sidebar-link.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: rgba(88, 166, 255, 0.08);
+}
+
+.sidebar-link.sub {
+  padding-left: 32px;
+  font-size: 12px;
+}
+
+.sidebar-link.sub2 {
+  padding-left: 44px;
+  font-size: 11.5px;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  margin-left: var(--nav-width);
+  padding: 40px 48px 80px;
+  max-width: 960px;
+}
+
+.content h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.content h1:first-child {
+  margin-top: 0;
+}
+
+.content .subtitle {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.content h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 48px;
+  margin-bottom: 16px;
+  color: var(--text);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.content h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 32px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.content h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+.content p {
+  margin-bottom: 16px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.content strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.content a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.content a:hover {
+  text-decoration: underline;
+}
+
+/* Code blocks */
+.content pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  position: relative;
+}
+
+.content pre code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text);
+  background: none;
+  padding: 0;
+}
+
+.content code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  background: rgba(88, 166, 255, 0.1);
+  color: var(--cyan);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Code syntax highlight (simple, no dependency) */
+.hl-keyword { color: #ff7b72; }
+.hl-string { color: #a5d6ff; }
+.hl-number { color: #79c0ff; }
+.hl-comment { color: #6e7681; font-style: italic; }
+.hl-function { color: #d2a8ff; }
+.hl-builtin { color: #ffa657; }
+.hl-property { color: #79c0ff; }
+.hl-param { color: #ffa657; }
+
+/* Tables */
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.content th {
+  background: var(--bg-card);
+  color: var(--text);
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.content td {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  vertical-align: top;
+}
+
+.content tr:nth-child(even) {
+  background: rgba(255,255,255,0.015);
+}
+
+/* Lists */
+.content ul, .content ol {
+  margin: 0 0 20px 24px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.content li {
+  margin-bottom: 4px;
+}
+
+.content li > ul, .content li > ol {
+  margin-bottom: 0;
+  margin-top: 4px;
+}
+
+/* Blockquotes / callouts */
+.content blockquote {
+  border-left: 3px solid var(--accent-dim);
+  background: rgba(88, 166, 255, 0.06);
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  border-radius: 0 6px 6px 0;
+}
+
+.content blockquote p {
+  margin-bottom: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Method signature */
+.method-sig {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  color: var(--cyan);
+}
+
+.method-desc {
+  margin-left: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Section anchor offset */
+.section-anchor {
+  display: block;
+  position: relative;
+  top: calc(-1 * var(--header-height) - 16px);
+  visibility: hidden;
+}
+
+/* Download section */
+.download-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.download-section-text h3 {
+  margin: 0 0 4px !important;
+  font-size: 16px !important;
+}
+
+.download-section-text p {
+  margin: 0 !important;
+  font-size: 13px !important;
+}
+
+/* Tags */
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.tag-required {
+  background: rgba(248, 81, 73, 0.15);
+  color: var(--red);
+}
+
+.tag-optional {
+  background: rgba(210, 153, 34, 0.15);
+  color: var(--orange);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 24px 20px 60px;
+  }
+
+  .btn-menu {
+    display: block;
+  }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 40;
+  }
+
+  .overlay.show {
+    display: block;
+  }
+
+  .header-logo {
+    font-size: 16px;
+  }
+
+  .btn-download span {
+    display: none;
+  }
+
+  .download-section {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+
+/* Print */
+@media print {
+  .sidebar, .header, .btn-menu, .overlay, .download-section {
+    display: none !important;
+  }
+  .content {
+    margin-left: 0;
+    padding: 0;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <button class="btn-menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <div class="header-logo">
+    <span>BreezeScript</span>
+  </div>
+  <span class="header-version">v1.0.0</span>
+  <div class="header-right">
+    <a class="btn-download" href="breezescript.md" download>
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
+      <span>Download MD</span>
+    </a>
+  </div>
+</header>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-category">Getting Started</div>
+    <a class="sidebar-link" href="#overview">Overview</a>
+    <a class="sidebar-link" href="#quick-start">Quick Start</a>
+    <a class="sidebar-link sub" href="#installation">Installation</a>
+    <a class="sidebar-link sub" href="#first-item">First Item</a>
+    <a class="sidebar-link sub" href="#first-script">First Script</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-category">Custom Items</div>
+    <a class="sidebar-link" href="#custom-items">Overview</a>
+    <a class="sidebar-link sub" href="#item-json-format">JSON Format</a>
+    <a class="sidebar-link sub" href="#material-reference">Materials</a>
+    <a class="sidebar-link sub" href="#recipes">Recipes</a>
+    <a class="sidebar-link sub2" href="#shaped-recipe">Shaped</a>
+    <a class="sidebar-link sub2" href="#shapeless-recipe">Shapeless</a>
+    <a class="sidebar-link sub" href="#item-examples">Examples</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-category">JavaScript API</div>
+    <a class="sidebar-link" href="#javascript-scripting-api">Overview</a>
+    <a class="sidebar-link" href="#playerapi">PlayerAPI</a>
+    <a class="sidebar-link" href="#entityapi">EntityAPI</a>
+    <a class="sidebar-link" href="#worldapi">WorldAPI</a>
+    <a class="sidebar-link" href="#itemapi">ItemAPI</a>
+    <a class="sidebar-link" href="#uiapi">UI_API</a>
+    <a class="sidebar-link" href="#serverapi">ServerAPI</a>
+    <a class="sidebar-link" href="#stateapi">StateAPI</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-category">Examples</div>
+    <a class="sidebar-link" href="#odm-gear">ODM Gear</a>
+    <a class="sidebar-link" href="#chrono-anchor">Chrono Anchor</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-category">Reference</div>
+    <a class="sidebar-link" href="#events-reference">Events</a>
+    <a class="sidebar-link" href="#commands">Commands</a>
+    <a class="sidebar-link" href="#permissions">Permissions</a>
+    <a class="sidebar-link" href="#hot-reload">Hot Reload</a>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="content" id="content">
+
+<h1>BreezeScript</h1>
+<p class="subtitle">Secure server-side JavaScript runtime &amp; custom item registry — Paper 1.21</p>
+
+<!-- OVERVIEW -->
+<span class="section-anchor" id="overview"></span>
+<h2>Overview</h2>
+
+<p>BreezeScript is a Paper 1.21 plugin that provides two powerful features:</p>
+
+<ol>
+  <li><strong>Custom Item System</strong> — Define items with display names, lore, custom model data, and crafting recipes using simple JSON files.</li>
+  <li><strong>JavaScript Runtime</strong> — Write server-side scripts with a secure, sandboxed GraalJS engine. Scripts can react to events, manipulate players, entities, the world, items, UI, and persistent state.</li>
+</ol>
+
+<h3>Key Features</h3>
+<ul>
+  <li>Hot-reload items and scripts without restarting the server (<code>/bs reload</code>)</li>
+  <li>Secure sandboxing — no native access, no threads, no host class lookup</li>
+  <li>Rich MiniMessage formatting for all text</li>
+  <li>Persistent state for players, entities, items, and blocks</li>
+  <li>Admin GUI for browsing and giving custom items (<code>/bs items</code>)</li>
+  <li>Atomic recipe registration with rollback on failure</li>
+</ul>
+
+<!-- QUICK START -->
+<span class="section-anchor" id="quick-start"></span>
+<h2>Quick Start</h2>
+
+<span class="section-anchor" id="installation"></span>
+<h3>Installation</h3>
+
+<ol>
+  <li>Drop the BreezeScript JAR into your server's <code>plugins/</code> folder.</li>
+  <li>Restart or reload the server.</li>
+  <li>On first run, BreezeScript creates the following structure:</li>
+</ol>
+
+<pre><code>plugins/BreezeScript/
+├── items/
+│   ├── examples/
+│   │   ├── odm_gear.json
+│   │   ├── gas_canister.json
+│   │   └── chrono_anchor.json
+│   └── (your custom items here)
+├── scripts/
+│   ├── examples/
+│   │   ├── odm_gear.js
+│   │   └── chrono_anchor.js
+│   └── (your custom scripts here)
+└── state/
+    └── block-state.json</code></pre>
+
+<span class="section-anchor" id="first-item"></span>
+<h3>Creating Your First Item</h3>
+
+<p>Create <code>plugins/BreezeScript/items/my_sword.json</code>:</p>
+
+<pre><code>{
+  "id": "my_sword",
+  "material": "DIAMOND_SWORD",
+  "name": "&lt;gold&gt;My Sword&lt;/gold&gt;",
+  "lore": [
+    "&lt;gray&gt;A powerful starting sword",
+    "&lt;green&gt;Right-click to activate"
+  ],
+  "customModelData": 1001,
+  "recipe": {
+    "type": "shaped",
+    "shape": [" D ", " D ", " S "],
+    "key": {
+      "D": "DIAMOND",
+      "S": "STICK"
+    }
+  }
+}</code></pre>
+
+<p>Run <code>/bs reload</code> to load it. Use <code>/bs items</code> to browse and give items.</p>
+
+<span class="section-anchor" id="first-script"></span>
+<h3>Creating Your First Script</h3>
+
+<p>Create <code>plugins/BreezeScript/scripts/my_script.js</code>:</p>
+
+<pre><code><span class="hl-builtin">ServerAPI</span>.<span class="hl-function">onEvent</span>("player_interact", <span class="hl-keyword">event</span> => {
+  <span class="hl-keyword">const</span> player = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">getEventPlayer</span>(event);
+  <span class="hl-keyword">const</span> item = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">getEventItem</span>(event);
+
+  <span class="hl-keyword">if</span> (<span class="hl-builtin">ItemAPI</span>.<span class="hl-function">getCustomId</span>(item) !== "my_sword") <span class="hl-keyword">return</span>;
+
+  <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">cancelEvent</span>(event);
+
+  <span class="hl-keyword">const</span> loc = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getLocation</span>(player);
+  <span class="hl-builtin">WorldAPI</span>.<span class="hl-function">strikeLightning</span>(loc, <span class="hl-literal">true</span>);
+
+  <span class="hl-builtin">UI_API</span>.<span class="hl-function">sendMessage</span>(player, "&lt;gold&gt;Lightning strike!&lt;/gold&gt;");
+});</code></pre>
+
+<p>Run <code>/bs reload</code> to load it.</p>
+
+<!-- CUSTOM ITEMS -->
+<span class="section-anchor" id="custom-items"></span>
+<h2>Custom Items</h2>
+
+<p>Items are defined as JSON files in the <code>items/</code> folder. Each file can contain one item definition.</p>
+
+<span class="section-anchor" id="item-json-format"></span>
+<h3>JSON Format</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Type</th>
+      <th>Required</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>id</code></td>
+      <td>String</td>
+      <td><span class="tag tag-required">Required</span></td>
+      <td>Unique identifier. Format: <code>namespace:path</code> or just <code>path</code> (uses <code>breeze:</code> prefix). Allowed: <code>[a-z0-9_.-]+(:[a-z0-9_./-]+)?</code></td>
+    </tr>
+    <tr>
+      <td><code>material</code></td>
+      <td>String</td>
+      <td><span class="tag tag-required">Required</span></td>
+      <td>Valid Bukkit Material name (e.g., <code>DIAMOND_SWORD</code>, <code>STONE</code>). Case-insensitive.</td>
+    </tr>
+    <tr>
+      <td><code>name</code></td>
+      <td>String</td>
+      <td><span class="tag tag-optional">Optional</span></td>
+      <td>Display name in MiniMessage format.</td>
+    </tr>
+    <tr>
+      <td><code>lore</code></td>
+      <td>String[]</td>
+      <td><span class="tag tag-optional">Optional</span></td>
+      <td>Array of lore lines (MiniMessage). Max 100 lines.</td>
+    </tr>
+    <tr>
+      <td><code>customModelData</code></td>
+      <td>Integer</td>
+      <td><span class="tag tag-optional">Optional</span></td>
+      <td>Custom model data for resource packs.</td>
+    </tr>
+    <tr>
+      <td><code>recipe</code></td>
+      <td>Object</td>
+      <td><span class="tag tag-optional">Optional</span></td>
+      <td>Single recipe definition.</td>
+    </tr>
+    <tr>
+      <td><code>recipes</code></td>
+      <td>Object[]</td>
+      <td><span class="tag tag-optional">Optional</span></td>
+      <td>Multiple recipe definitions.</td>
+    </tr>
+  </tbody>
+</table>
+
+<span class="section-anchor" id="material-reference"></span>
+<h3>Material Reference</h3>
+
+<p>Any valid Bukkit Material name works. Common examples:</p>
+
+<table>
+  <thead>
+    <tr><th>Category</th><th>Materials</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Tools</td><td><code>DIAMOND_SWORD</code>, <code>IRON_PICKAXE</code>, <code>BOW</code>, <code>SHEARS</code></td></tr>
+    <tr><td>Armor</td><td><code>DIAMOND_HELMET</code>, <code>CHAINMAIL_CHESTPLATE</code>, <code>LEATHER_BOOTS</code></td></tr>
+    <tr><td>Resources</td><td><code>DIAMOND</code>, <code>IRON_INGOT</code>, <code>GOLD_NUGGET</code>, <code>STICK</code></td></tr>
+    <tr><td>Blocks</td><td><code>STONE</code>, <code>OAK_PLANKS</code>, <code>IRON_BLOCK</code>, <code>GRASS_BLOCK</code></td></tr>
+    <tr><td>Misc</td><td><code>PLAYER_HEAD</code>, <code>PAPER</code>, <code>BOOK</code>, <code>GLASS_BOTTLE</code></td></tr>
+  </tbody>
+</table>
+
+<span class="section-anchor" id="recipes"></span>
+<h3>Recipes</h3>
+
+<span class="section-anchor" id="shaped-recipe"></span>
+<h4>Shaped Recipe</h4>
+
+<p>Defines a 1-3 row, 1-3 column crafting grid pattern.</p>
+
+<pre><code>{
+  "type": "shaped",
+  "amount": 1,
+  "shape": ["AAA", "ABA", "AAA"],
+  "key": {
+    "A": "GOLD_INGOT",
+    "B": "my_namespace:gem"
+  }
+}</code></pre>
+
+<ul>
+  <li><code>shape</code>: Array of strings, each 1-3 characters, 1-3 rows</li>
+  <li><code>key</code>: Map of character → material or custom item ID</li>
+  <li><code>amount</code>: Result count (1-64, default 1)</li>
+</ul>
+
+<span class="section-anchor" id="shapeless-recipe"></span>
+<h4>Shapeless Recipe</h4>
+
+<p>Just a list of ingredients (order doesn't matter).</p>
+
+<pre><code>{
+  "type": "shapeless",
+  "amount": 1,
+  "ingredients": [
+    "GLASS_BOTTLE",
+    "GUNPOWDER",
+    "BLAZE_POWDER"
+  ]
+}</code></pre>
+
+<ul>
+  <li><code>ingredients</code>: Array of materials and/or custom item IDs</li>
+  <li><code>amount</code>: Result count (1-64, default 1)</li>
+</ul>
+
+<h4>Multiple Recipes</h4>
+
+<pre><code>{
+  "recipes": [
+    { "type": "shaped", "shape": ["A"], "key": { "A": "DIAMOND" } },
+    { "type": "shapeless", "ingredients": ["IRON_INGOT", "GOLD_INGOT"] }
+  ]
+}</code></pre>
+
+<span class="section-anchor" id="item-examples"></span>
+<h3>Item Examples</h3>
+
+<h4>Frost Sword</h4>
+
+<pre><code>{
+  "id": "frost_sword",
+  "material": "DIAMOND_SWORD",
+  "name": "&lt;gradient:#6bf7ff:#0055ff&gt;Frost Sword&lt;/gradient&gt;",
+  "lore": [
+    "&lt;gray&gt;A blade of eternal ice",
+    "",
+    "&lt;aqua&gt;✦ Freezes enemies on hit"
+  ],
+  "customModelData": 1005,
+  "recipe": {
+    "type": "shaped",
+    "shape": [" D ", " D ", " S "],
+    "key": { "D": "DIAMOND", "S": "STICK" }
+  }
+}</code></pre>
+
+<h4>Fuel Canister</h4>
+
+<pre><code>{
+  "id": "fuel_canister",
+  "material": "GLASS_BOTTLE",
+  "name": "&lt;gold&gt;Fuel Canister&lt;/gold&gt;",
+  "customModelData": 1002,
+  "recipe": {
+    "type": "shapeless",
+    "amount": 1,
+    "ingredients": ["GLASS_BOTTLE", "COAL", "BLAZE_POWDER"]
+  }
+}</code></pre>
+
+<!-- JAVASCRIPT API -->
+<span class="section-anchor" id="javascript-scripting-api"></span>
+<h2>JavaScript Scripting API</h2>
+
+<p>Scripts are JavaScript (ECMAScript 2025) files placed in the <code>scripts/</code> folder. They run in a sandboxed GraalJS context with strict security limits.</p>
+
+<h3>Sandbox Limits</h3>
+<ul>
+  <li>No access to host Java classes</li>
+  <li>No thread creation</li>
+  <li>No native access</li>
+  <li>Max 10 million statements per script</li>
+  <li>Max 64 scripts</li>
+  <li>Max 512 KiB per script</li>
+</ul>
+
+<h3>API Overview</h3>
+
+<pre><code><span class="hl-builtin">PlayerAPI</span> — Player manipulation
+<span class="hl-builtin">EntityAPI</span> — Entity spawning and control
+<span class="hl-builtin">WorldAPI</span>  — World, blocks, particles, explosions
+<span class="hl-builtin">ItemAPI</span>   — Custom item creation and inventory management
+<span class="hl-builtin">UI_API</span>    — Chat, titles, boss bars, GUIs, holograms
+<span class="hl-builtin">ServerAPI</span> — Events, timers, commands, broadcasting
+<span class="hl-builtin">StateAPI</span>  — Persistent data storage</code></pre>
+
+<!-- PlayerAPI -->
+<span class="section-anchor" id="playerapi"></span>
+<h2>PlayerAPI</h2>
+<p>Methods for manipulating players.</p>
+
+<h3>getName(player)</h3>
+<div class="method-sig">PlayerAPI.getName(player) → String</div>
+<div class="method-desc">Returns the player's name.</div>
+<pre><code><span class="hl-keyword">const</span> name = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getName</span>(player);
+<span class="hl-builtin">UI_API</span>.<span class="hl-function">sendMessage</span>(player, `Hello, ${name}!`);</code></pre>
+
+<h3>getUUID(player)</h3>
+<div class="method-sig">PlayerAPI.getUUID(player) → String</div>
+<div class="method-desc">Returns the player's UUID as a string.</div>
+
+<h3>getLocation(player)</h3>
+<div class="method-sig">PlayerAPI.getLocation(player) → Location</div>
+<div class="method-desc">Returns the player's location.</div>
+<pre><code><span class="hl-keyword">const</span> loc = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getLocation</span>(player);</code></pre>
+
+<h3>teleport(player, x, y, z, worldName)</h3>
+<div class="method-sig">PlayerAPI.teleport(player, x, y, z, worldName) → boolean</div>
+<div class="method-desc">Teleports the player to coordinates.</div>
+<pre><code><span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">teleport</span>(player, <span class="hl-number">0</span>, <span class="hl-number">100</span>, <span class="hl-number">0</span>, "world_nether");</code></pre>
+
+<h3>getHealth(player) / setHealth(player, health)</h3>
+<div class="method-sig">PlayerAPI.getHealth(player) → double<br>PlayerAPI.setHealth(player, health) → boolean</div>
+<div class="method-desc">Get or set health (clamped 0 to max health).</div>
+<pre><code><span class="hl-keyword">const</span> hp = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getHealth</span>(player);
+<span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">setHealth</span>(player, hp + <span class="hl-number">4</span>);</code></pre>
+
+<h3>getMaxHealth(player) / setMaxHealth(player, maxHealth)</h3>
+<div class="method-sig">PlayerAPI.getMaxHealth(player) → double<br>PlayerAPI.setMaxHealth(player, maxHealth) → boolean</div>
+<div class="method-desc">Get or set max health (clamped 1-2048).</div>
+<pre><code><span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">setMaxHealth</span>(player, <span class="hl-number">40</span>);
+<span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">setHealth</span>(player, <span class="hl-number">40</span>);</code></pre>
+
+<h3>getFood(player) / setFood(player, food)</h3>
+<div class="method-sig">PlayerAPI.getFood(player) → int<br>PlayerAPI.setFood(player, food) → boolean</div>
+<div class="method-desc">Get or set food level (0-20).</div>
+
+<h3>setVelocity(player, x, y, z)</h3>
+<div class="method-sig">PlayerAPI.setVelocity(player, x, y, z) → boolean</div>
+<div class="method-desc">Sets velocity. Each component clamped to ±10.</div>
+<pre><code><span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">setVelocity</span>(player, <span class="hl-number">0</span>, <span class="hl-number">1.5</span>, <span class="hl-number">0</span>);  <span class="hl-comment">// Launch upward</span></code></pre>
+
+<h3>setCooldown(player, material, ticks)</h3>
+<div class="method-sig">PlayerAPI.setCooldown(player, material, ticks) → boolean</div>
+<div class="method-desc">Sets an item cooldown in ticks.</div>
+<pre><code><span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">setCooldown</span>(player, "DIAMOND_SWORD", <span class="hl-number">20</span>);  <span class="hl-comment">// 1 second</span></code></pre>
+
+<h3>playSound(player, sound, volume, pitch)</h3>
+<div class="method-sig">PlayerAPI.playSound(player, sound, volume, pitch) → boolean</div>
+<pre><code><span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">playSound</span>(player, "entity_firework_rocket_launch", <span class="hl-number">1.0</span>, <span class="hl-number">1.0</span>);</code></pre>
+
+<h3>addPotionEffect(player, effect, ticks, amplifier)</h3>
+<div class="method-sig">PlayerAPI.addPotionEffect(player, effect, ticks, amplifier) → boolean</div>
+<pre><code><span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">addPotionEffect</span>(player, "speed", <span class="hl-number">200</span>, <span class="hl-number">2</span>);  <span class="hl-comment">// 10 seconds</span></code></pre>
+
+<h3>hasPermission(player, node)</h3>
+<div class="method-sig">PlayerAPI.hasPermission(player, node) → boolean</div>
+
+<h3>getX(player), getY(player), getZ(player)</h3>
+<div class="method-sig">PlayerAPI.getX(player) → double<br>PlayerAPI.getY(player) → double<br>PlayerAPI.getZ(player) → double</div>
+
+<h3>getWorldName(player)</h3>
+<div class="method-sig">PlayerAPI.getWorldName(player) → String</div>
+
+<h3>isSneaking(player), isFlying(player)</h3>
+<div class="method-sig">PlayerAPI.isSneaking(player) → boolean<br>PlayerAPI.isFlying(player) → boolean</div>
+
+<h3>getLevel(player) / setLevel(player, level)</h3>
+<div class="method-sig">PlayerAPI.getLevel(player) → int<br>PlayerAPI.setLevel(player, level) → boolean</div>
+
+<h3>setGameMode(player, gameMode)</h3>
+<div class="method-sig">PlayerAPI.setGameMode(player, gameMode) → boolean</div>
+<div class="method-desc">Valid values: <code>survival</code>, <code>creative</code>, <code>adventure</code>, <code>spectator</code>.</div>
+
+<h3>getYaw(player), getPitch(player)</h3>
+<div class="method-sig">PlayerAPI.getYaw(player) → float<br>PlayerAPI.getPitch(player) → float</div>
+
+<h3>getVelocityX/Y/Z(player)</h3>
+<div class="method-sig">PlayerAPI.getVelocityX(player) → double<br>PlayerAPI.getVelocityY(player) → double<br>PlayerAPI.getVelocityZ(player) → double</div>
+
+<h3>isOnGround(player)</h3>
+<div class="method-sig">PlayerAPI.isOnGround(player) → boolean</div>
+<pre><code><span class="hl-keyword">if</span> (!<span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">isOnGround</span>(player)) {
+  <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">setVelocity</span>(player, <span class="hl-number">0</span>, -<span class="hl-number">2</span>, <span class="hl-number">0</span>);  <span class="hl-comment">// Slam down</span>
+}</code></pre>
+
+<h3>getRayTraceBlock(player, maxDistance)</h3>
+<div class="method-sig">PlayerAPI.getRayTraceBlock(player, maxDistance) → Block | null</div>
+<div class="method-desc">Returns the block the player is looking at. Max 256 blocks.</div>
+<pre><code><span class="hl-keyword">const</span> block = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getRayTraceBlock</span>(player, <span class="hl-number">50</span>);
+<span class="hl-keyword">if</span> (block !== <span class="hl-literal">null</span>) {
+  <span class="hl-builtin">WorldAPI</span>.<span class="hl-function">setBlock</span>(<span class="hl-builtin">WorldAPI</span>.<span class="hl-function">getBlockLocation</span>(block), "DIAMOND_BLOCK");
+}</code></pre>
+
+<h3>getRayTraceEntity(player, maxDistance)</h3>
+<div class="method-sig">PlayerAPI.getRayTraceEntity(player, maxDistance) → Entity | null</div>
+<div class="method-desc">Returns the entity the player is looking at. Max 256 blocks.</div>
+<pre><code><span class="hl-keyword">const</span> target = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getRayTraceEntity</span>(player, <span class="hl-number">50</span>);
+<span class="hl-keyword">if</span> (target !== <span class="hl-literal">null</span>) {
+  <span class="hl-builtin">EntityAPI</span>.<span class="hl-function">damage</span>(target, <span class="hl-number">10</span>);
+}</code></pre>
+
+<!-- EntityAPI -->
+<span class="section-anchor" id="entityapi"></span>
+<h2>EntityAPI</h2>
+<p>Methods for spawning and controlling entities.</p>
+
+<h3>spawnEntity(location, entityType)</h3>
+<div class="method-sig">EntityAPI.spawnEntity(location, entityType) → Entity</div>
+<pre><code><span class="hl-keyword">const</span> loc = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getLocation</span>(player);
+<span class="hl-keyword">const</span> zombie = <span class="hl-builtin">EntityAPI</span>.<span class="hl-function">spawnEntity</span>(loc, "ZOMBIE");
+<span class="hl-builtin">EntityAPI</span>.<span class="hl-function">setName</span>(zombie, "&lt;red&gt;BOSS Zombie&lt;/red&gt;");</code></pre>
+
+<p>Common entity types: <code>ZOMBIE</code>, <code>SKELETON</code>, <code>CREEPER</code>, <code>PIG</code>, <code>COW</code>, <code>ARMOR_STAND</code>, <code>ITEM_FRAME</code>, <code>FIREBALL</code>, <code>ARROW</code>, <code>LIGHTNING_BOLT</code>.</p>
+
+<h3>removeEntity(entity)</h3>
+<div class="method-sig">EntityAPI.removeEntity(entity) → boolean</div>
+
+<h3>setName(entity, name)</h3>
+<div class="method-sig">EntityAPI.setName(entity, name) → boolean</div>
+<div class="method-desc">Sets a custom name (MiniMessage format).</div>
+
+<h3>setAI(entity, boolean)</h3>
+<div class="method-sig">EntityAPI.setAI(entity, boolean) → boolean</div>
+
+<h3>setGravity(entity, boolean)</h3>
+<div class="method-sig">EntityAPI.setGravity(entity, boolean) → boolean</div>
+
+<h3>damage(entity, amount)</h3>
+<div class="method-sig">EntityAPI.damage(entity, amount) → boolean</div>
+<div class="method-desc">Damages a living entity. Max 2048 damage.</div>
+
+<h3>heal(entity, amount)</h3>
+<div class="method-sig">EntityAPI.heal(entity, amount) → boolean</div>
+
+<h3>setEquipment(entity, slotName, itemStack)</h3>
+<div class="method-sig">EntityAPI.setEquipment(entity, slotName, itemStack) → boolean</div>
+<div class="method-desc">Slots: <code>HAND</code>, <code>OFF_HAND</code>, <code>HEAD</code>, <code>CHEST</code>, <code>LEGS</code>, <code>FEET</code>.</div>
+<pre><code><span class="hl-keyword">const</span> helmet = <span class="hl-builtin">ItemAPI</span>.<span class="hl-function">createCustomItem</span>("breeze:custom_helmet", <span class="hl-number">1</span>);
+<span class="hl-builtin">EntityAPI</span>.<span class="hl-function">setEquipment</span>(zombie, "HEAD", helmet);</code></pre>
+
+<h3>getUUID(entity), getType(entity), getLocation(entity)</h3>
+<div class="method-sig">EntityAPI.getUUID(entity) → String<br>EntityAPI.getType(entity) → String<br>EntityAPI.getLocation(entity) → Location</div>
+
+<h3>setVelocity(entity, x, y, z)</h3>
+<div class="method-sig">EntityAPI.setVelocity(entity, x, y, z) → boolean</div>
+<div class="method-desc">Each component clamped to ±10.</div>
+
+<h3>teleport(entity, location)</h3>
+<div class="method-sig">EntityAPI.teleport(entity, location) → boolean</div>
+
+<!-- WorldAPI -->
+<span class="section-anchor" id="worldapi"></span>
+<h2>WorldAPI</h2>
+<p>Methods for world and block manipulation.</p>
+
+<h3>getBlock(location)</h3>
+<div class="method-sig">WorldAPI.getBlock(location) → Block</div>
+
+<h3>setBlock(location, material)</h3>
+<div class="method-sig">WorldAPI.setBlock(location, material) → boolean</div>
+<div class="method-desc">Automatically clears any persistent block state.</div>
+
+<h3>spawnParticle(location, particle, count, dx, dy, dz, speed)</h3>
+<div class="method-sig">WorldAPI.spawnParticle(location, particle, count, dx, dy, dz, speed) → boolean</div>
+<pre><code><span class="hl-keyword">const</span> loc = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getLocation</span>(player);
+<span class="hl-builtin">WorldAPI</span>.<span class="hl-function">spawnParticle</span>(loc, "FLAME", <span class="hl-number">50</span>, <span class="hl-number">0.5</span>, <span class="hl-number">0.5</span>, <span class="hl-number">0.5</span>, <span class="hl-number">0.1</span>);</code></pre>
+
+<p>Common particles: <code>FLAME</code>, <code>HEART</code>, <code>CRIT</code>, <code>ENCHANTMENT_TABLE</code>, <code>CLOUD</code>, <code>PORTAL</code>, <code>EXPLOSION</code>, <code>REDSTONE</code>.</p>
+
+<h3>strikeLightning(location, dealDamage)</h3>
+<div class="method-sig">WorldAPI.strikeLightning(location, dealDamage) → Entity</div>
+<pre><code><span class="hl-builtin">WorldAPI</span>.<span class="hl-function">strikeLightning</span>(loc, <span class="hl-literal">true</span>);   <span class="hl-comment">// Damaging</span>
+<span class="hl-builtin">WorldAPI</span>.<span class="hl-function">strikeLightning</span>(loc, <span class="hl-literal">false</span>);  <span class="hl-comment">// Visual only</span></code></pre>
+
+<h3>createExplosion(location, power, setFire, breakBlocks)</h3>
+<div class="method-sig">WorldAPI.createExplosion(location, power, setFire, breakBlocks) → boolean</div>
+<div class="method-desc">Power max 15.</div>
+<pre><code><span class="hl-builtin">WorldAPI</span>.<span class="hl-function">createExplosion</span>(loc, <span class="hl-number">4</span>, <span class="hl-literal">false</span>, <span class="hl-literal">true</span>);   <span class="hl-comment">// Explosion, no fire</span>
+<span class="hl-builtin">WorldAPI</span>.<span class="hl-function">createExplosion</span>(loc, <span class="hl-number">2</span>, <span class="hl-literal">true</span>, <span class="hl-literal">false</span>);    <span class="hl-comment">// Small fire, no block damage</span></code></pre>
+
+<h3>getNearbyEntities(location, radius)</h3>
+<div class="method-sig">WorldAPI.getNearbyEntities(location, radius) → List&lt;Entity&gt;</div>
+<div class="method-desc">Max 256 radius.</div>
+
+<h3>getTime(location) / setTime(location, time)</h3>
+<div class="method-sig">WorldAPI.getTime(location) → long<br>WorldAPI.setTime(location, time) → boolean</div>
+<div class="method-desc">World time 0-24000 ticks.</div>
+
+<h3>getHighestBlockY(location)</h3>
+<div class="method-sig">WorldAPI.getHighestBlockY(location) → int</div>
+
+<h3>isChunkLoaded(location)</h3>
+<div class="method-sig">WorldAPI.isChunkLoaded(location) → boolean</div>
+
+<h3>createLocation(worldName, x, y, z)</h3>
+<div class="method-sig">WorldAPI.createLocation(worldName, x, y, z) → Location</div>
+<pre><code><span class="hl-keyword">const</span> spawn = <span class="hl-builtin">WorldAPI</span>.<span class="hl-function">createLocation</span>("world", <span class="hl-number">0</span>, <span class="hl-number">64</span>, <span class="hl-number">0</span>);</code></pre>
+
+<h3>offset(location, x, y, z)</h3>
+<div class="method-sig">WorldAPI.offset(location, x, y, z) → Location</div>
+<div class="method-desc">Each component max ±1024.</div>
+
+<h3>getBlockType(location)</h3>
+<div class="method-sig">WorldAPI.getBlockType(location) → String</div>
+<div class="method-desc">Returns the material key, e.g., <code>"minecraft:stone"</code>.</div>
+
+<h3>getBlockLocation(block)</h3>
+<div class="method-sig">WorldAPI.getBlockLocation(block) → Location</div>
+
+<h3>getLocationX/Y/Z(location), getLocationWorld(location)</h3>
+<div class="method-sig">WorldAPI.getLocationX(location) → double<br>WorldAPI.getLocationY(location) → double<br>WorldAPI.getLocationZ(location) → double<br>WorldAPI.getLocationWorld(location) → String</div>
+
+<!-- ItemAPI -->
+<span class="section-anchor" id="itemapi"></span>
+<h2>ItemAPI</h2>
+<p>Methods for item creation and inventory management.</p>
+
+<h3>createCustomItem(customId, amount)</h3>
+<div class="method-sig">ItemAPI.createCustomItem(customId, amount) → ItemStack</div>
+<div class="method-desc">Amount clamped 1-99.</div>
+<pre><code><span class="hl-keyword">const</span> item = <span class="hl-builtin">ItemAPI</span>.<span class="hl-function">createCustomItem</span>("breeze:odm_gear", <span class="hl-number">1</span>);</code></pre>
+
+<h3>giveItem(player, customId, amount)</h3>
+<div class="method-sig">ItemAPI.giveItem(player, customId, amount) → boolean</div>
+<div class="method-desc">Drops overflow on the ground.</div>
+
+<h3>hasItem(player, customId, amount)</h3>
+<div class="method-sig">ItemAPI.hasItem(player, customId, amount) → boolean</div>
+
+<h3>takeItem(player, customId, amount)</h3>
+<div class="method-sig">ItemAPI.takeItem(player, customId, amount) → boolean</div>
+
+<h3>getItemInHand(player)</h3>
+<div class="method-sig">ItemAPI.getItemInHand(player) → ItemStack</div>
+
+<h3>getCustomId(itemStack)</h3>
+<div class="method-sig">ItemAPI.getCustomId(itemStack) → String | null</div>
+<pre><code><span class="hl-keyword">const</span> id = <span class="hl-builtin">ItemAPI</span>.<span class="hl-function">getCustomId</span>(item);
+<span class="hl-keyword">if</span> (id === "breeze:odm_gear") { <span class="hl-comment">/* ... */</span> }</code></pre>
+
+<h3>modifyLore(itemStack, loreValue)</h3>
+<div class="method-sig">ItemAPI.modifyLore(itemStack, loreValue) → boolean</div>
+<div class="method-desc">Accepts a string or array of strings. Max 100 lines.</div>
+<pre><code><span class="hl-builtin">ItemAPI</span>.<span class="hl-function">modifyLore</span>(item, [
+  "&lt;gray&gt;A legendary sword",
+  "",
+  "&lt;gold&gt;✦ Right-click to activate"
+]);</code></pre>
+
+<h3>modifyName(itemStack, name)</h3>
+<div class="method-sig">ItemAPI.modifyName(itemStack, name) → boolean</div>
+<div class="method-desc">MiniMessage format.</div>
+<pre><code><span class="hl-builtin">ItemAPI</span>.<span class="hl-function">modifyName</span>(item, "&lt;gradient:#ff0000:#ff8800&gt;Legendary Sword&lt;/gradient&gt;");</code></pre>
+
+<h3>getAmount(itemStack), getMaterial(itemStack)</h3>
+<div class="method-sig">ItemAPI.getAmount(itemStack) → int<br>ItemAPI.getMaterial(itemStack) → String</div>
+
+<h3>isCustomItem(itemStack)</h3>
+<div class="method-sig">ItemAPI.isCustomItem(itemStack) → boolean</div>
+
+<!-- UI_API -->
+<span class="section-anchor" id="uiapi"></span>
+<h2>UI_API</h2>
+<p>Methods for UI and messaging.</p>
+
+<h3>sendMessage(player, message)</h3>
+<div class="method-sig">UI_API.sendMessage(player, message) → boolean</div>
+<pre><code><span class="hl-builtin">UI_API</span>.<span class="hl-function">sendMessage</span>(player, "&lt;gold&gt;Welcome to the server!&lt;/gold&gt;");</code></pre>
+
+<h3>sendActionBar(player, message)</h3>
+<div class="method-sig">UI_API.sendActionBar(player, message) → boolean</div>
+<pre><code><span class="hl-builtin">UI_API</span>.<span class="hl-function">sendActionBar</span>(player, "&lt;gold&gt;⚡ Ready to use!&lt;/gold&gt;");</code></pre>
+
+<h3>sendTitle(player, title, subtitle, fadeIn, stay, fadeOut)</h3>
+<div class="method-sig">UI_API.sendTitle(player, title, subtitle, fadeIn, stay, fadeOut) → boolean</div>
+<div class="method-desc">All times in ticks (max 72000 = 1 hour).</div>
+<pre><code><span class="hl-builtin">UI_API</span>.<span class="hl-function">sendTitle</span>(player,
+  "&lt;red&gt;Boss Fight!&lt;/red&gt;",
+  "&lt;gray&gt;A massive zombie appears",
+  <span class="hl-number">10</span>,  <span class="hl-comment">// fade in</span>
+  <span class="hl-number">40</span>,  <span class="hl-comment">// stay</span>
+  <span class="hl-number">10</span>   <span class="hl-comment">// fade out</span>
+);</code></pre>
+
+<h3>showBossBar(player, id, title, color, style, progress)</h3>
+<div class="method-sig">UI_API.showBossBar(player, id, title, color, style, progress) → boolean</div>
+<div class="method-desc">Boss bars are global per ID. Progress: 0.0 to 1.0.</div>
+<p><strong>Colors:</strong> <code>BLUE</code>, <code>GREEN</code>, <code>PINK</code>, <code>PURPLE</code>, <code>RED</code>, <code>WHITE</code>, <code>YELLOW</code><br>
+<strong>Styles:</strong> <code>PROGRESS</code>, <code>NOTCHED_6</code>, <code>NOTCHED_10</code>, <code>NOTCHED_12</code>, <code>NOTCHED_20</code>, <code>SEGMENTED_6</code>, <code>SEGMENTED_10</code>, <code>SEGMENTED_12</code>, <code>SEGMENTED_20</code></p>
+
+<pre><code><span class="hl-builtin">UI_API</span>.<span class="hl-function">showBossBar</span>(player, "gas_level", "&lt;gold&gt;Gas Level", "YELLOW", "PROGRESS", <span class="hl-number">1.0</span>);
+<span class="hl-builtin">UI_API</span>.<span class="hl-function">updateBossBar</span>("gas_level", <span class="hl-number">0.5</span>);
+<span class="hl-builtin">UI_API</span>.<span class="hl-function">removeBossBar</span>(player, "gas_level");</code></pre>
+
+<h3>openCustomGUI(player, title, rows, itemsMap)</h3>
+<div class="method-sig">UI_API.openCustomGUI(player, title, rows, itemsMap) → boolean</div>
+<div class="method-desc">Opens a protected chest GUI (1-6 rows). Items is a slot → ItemStack map.</div>
+<pre><code><span class="hl-keyword">const</span> sword = <span class="hl-builtin">ItemAPI</span>.<span class="hl-function">createCustomItem</span>("breeze:my_sword", <span class="hl-number">1</span>);
+<span class="hl-keyword">const</span> items = {};
+items[<span class="hl-number">0</span>] = sword;
+items[<span class="hl-number">4</span>] = sword;
+<span class="hl-builtin">UI_API</span>.<span class="hl-function">openCustomGUI</span>(player, "My Menu", <span class="hl-number">1</span>, items);</code></pre>
+
+<h3>spawnHologram(location, text)</h3>
+<div class="method-sig">UI_API.spawnHologram(location, text) → int</div>
+<div class="method-desc">Spawns a floating text display. Returns entity ID.</div>
+
+<h3>closeGUI(player)</h3>
+<div class="method-sig">UI_API.closeGUI(player) → boolean</div>
+
+<!-- ServerAPI -->
+<span class="section-anchor" id="serverapi"></span>
+<h2>ServerAPI</h2>
+<p>Methods for events, timers, broadcasting, and server info.</p>
+
+<h3>onEvent(eventName, callback)</h3>
+<div class="method-sig">ServerAPI.onEvent(eventName, callback) → boolean</div>
+
+<p><strong>Built-in event aliases:</strong></p>
+<table>
+  <thead>
+    <tr><th>Alias</th><th>Bukkit Class</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>player_join</code></td><td><code>PlayerJoinEvent</code></td></tr>
+    <tr><td><code>player_quit</code></td><td><code>PlayerQuitEvent</code></td></tr>
+    <tr><td><code>player_interact</code></td><td><code>PlayerInteractEvent</code></td></tr>
+  </tbody>
+</table>
+
+<pre><code><span class="hl-builtin">ServerAPI</span>.<span class="hl-function">onEvent</span>("player_interact", <span class="hl-keyword">event</span> => {
+  <span class="hl-keyword">const</span> player = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">getEventPlayer</span>(event);
+  <span class="hl-keyword">const</span> action = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">getEventAction</span>(event);
+  <span class="hl-keyword">const</span> item = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">getEventItem</span>(event);
+});
+
+<span class="hl-comment">// Using full class paths</span>
+<span class="hl-builtin">ServerAPI</span>.<span class="hl-function">onEvent</span>("org.bukkit.event.entity.EntityDamageEvent", <span class="hl-keyword">event</span> => { });</code></pre>
+
+<h3>cancelEvent(event)</h3>
+<div class="method-sig">ServerAPI.cancelEvent(event) → boolean</div>
+
+<h3>setTimeout(callback, ticks)</h3>
+<div class="method-sig">ServerAPI.setTimeout(callback, ticks) → int</div>
+<div class="method-desc">Returns task ID, or -1 on failure.</div>
+<pre><code><span class="hl-builtin">ServerAPI</span>.<span class="hl-function">setTimeout</span>(() => {
+  <span class="hl-builtin">UI_API</span>.<span class="hl-function">sendMessage</span>(player, "&lt;red&gt;Time's up!&lt;/red&gt;");
+}, <span class="hl-number">20</span>);  <span class="hl-comment">// 1 second</span></code></pre>
+
+<h3>setInterval(callback, ticks)</h3>
+<div class="method-sig">ServerAPI.setInterval(callback, ticks) → int</div>
+<div class="method-desc">Returns task ID, or -1 on failure.</div>
+<pre><code><span class="hl-keyword">const</span> taskId = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">setInterval</span>(() => {
+  <span class="hl-builtin">UI_API</span>.<span class="hl-function">sendActionBar</span>(player, `&lt;gold&gt;❤ ${<span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getHealth</span>(player).<span class="hl-function">toFixed</span>(<span class="hl-number">1</span>)}&lt;/gold&gt;`);
+}, <span class="hl-number">5</span>);</code></pre>
+
+<h3>cancelTask(taskId)</h3>
+<div class="method-sig">ServerAPI.cancelTask(taskId) → boolean</div>
+
+<h3>broadcast(message)</h3>
+<div class="method-sig">ServerAPI.broadcast(message) → boolean</div>
+
+<h3>executeCommand(sender, command)</h3>
+<div class="method-sig">ServerAPI.executeCommand(sender, command) → boolean</div>
+<pre><code><span class="hl-builtin">ServerAPI</span>.<span class="hl-function">executeCommand</span>("console", "say Hello from BreezeScript!");</code></pre>
+
+<h3>log(level, message)</h3>
+<div class="method-sig">ServerAPI.log(level, message) → void</div>
+<div class="method-desc">Levels: <code>info</code>, <code>warn</code>, <code>error</code>, <code>debug</code>.</div>
+
+<h3>getEventPlayer(event), getEventAction(event), getEventItem(event)</h3>
+<div class="method-sig">ServerAPI.getEventPlayer(event) → Player<br>ServerAPI.getEventAction(event) → String<br>ServerAPI.getEventItem(event) → ItemStack</div>
+
+<h3>getOnlinePlayers(), getPlayer(name)</h3>
+<div class="method-sig">ServerAPI.getOnlinePlayers() → List&lt;Player&gt;<br>ServerAPI.getPlayer(name) → Player | null</div>
+
+<h3>isPrimaryThread(), getCurrentTick(), getTPS()</h3>
+<div class="method-sig">ServerAPI.isPrimaryThread() → boolean<br>ServerAPI.getCurrentTick() → int<br>ServerAPI.getTPS() → double[]</div>
+
+<h3>getOnlinePlayerCount(), getOnlinePlayer(index)</h3>
+<div class="method-sig">ServerAPI.getOnlinePlayerCount() → int<br>ServerAPI.getOnlinePlayer(index) → Player</div>
+
+<h3>getUnixTimeMillis()</h3>
+<div class="method-sig">ServerAPI.getUnixTimeMillis() → long</div>
+
+<!-- StateAPI -->
+<span class="section-anchor" id="stateapi"></span>
+<h2>StateAPI</h2>
+<p>Methods for persistent data storage. Data persists across server restarts.</p>
+
+<p><strong>Storage methods:</strong></p>
+<ul>
+  <li><strong>Players:</strong> Persistent Data Container (stored with the player)</li>
+  <li><strong>Entities:</strong> Persistent Data Container (stored with the entity)</li>
+  <li><strong>Items:</strong> Persistent Data Container (stored on the item)</li>
+  <li><strong>Blocks:</strong> JSON file (stored in <code>plugins/BreezeScript/state/block-state.json</code>)</li>
+</ul>
+
+<h3>Player State</h3>
+
+<div class="method-sig">StateAPI.getPlayerState(player, key, fallback) → String<br>StateAPI.setPlayerState(player, key, value) → boolean<br>StateAPI.removePlayerState(player, key) → boolean</div>
+
+<pre><code><span class="hl-keyword">const</span> kills = <span class="hl-builtin">StateAPI</span>.<span class="hl-function">getPlayerState</span>(player, "kills", <span class="hl-string">"0"</span>);
+<span class="hl-keyword">const</span> parsed = <span class="hl-builtin">parseInt</span>(kills);
+<span class="hl-builtin">StateAPI</span>.<span class="hl-function">setPlayerState</span>(player, "kills", <span class="hl-builtin">String</span>(parsed + <span class="hl-number">1</span>));
+
+<span class="hl-builtin">StateAPI</span>.<span class="hl-function">setPlayerState</span>(player, "last_location", <span class="hl-builtin">JSON</span>.<span class="hl-function">stringify</span>({
+  x: <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getX</span>(player),
+  y: <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getY</span>(player),
+  z: <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getZ</span>(player)
+}));</code></pre>
+
+<h3>Entity State</h3>
+
+<div class="method-sig">StateAPI.getEntityState(entity, key, fallback) → String<br>StateAPI.setEntityState(entity, key, value) → boolean<br>StateAPI.removeEntityState(entity, key) → boolean</div>
+
+<h3>Item State</h3>
+
+<div class="method-sig">StateAPI.getItemState(itemStack, key, fallback) → String<br>StateAPI.setItemState(itemStack, key, value) → boolean<br>StateAPI.removeItemState(itemStack, key) → boolean</div>
+
+<h3>Block State</h3>
+
+<div class="method-sig">StateAPI.getBlockState(block, key, fallback) → String<br>StateAPI.setBlockState(block, key, value) → boolean<br>StateAPI.removeBlockState(block, key) → boolean</div>
+
+<div class="method-desc">Block state is persisted in a JSON file and automatically cleaned up when blocks are broken, burned, or exploded.</div>
+
+<pre><code><span class="hl-keyword">const</span> block = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getRayTraceBlock</span>(player, <span class="hl-number">10</span>);
+<span class="hl-keyword">if</span> (block !== <span class="hl-literal">null</span>) {
+  <span class="hl-keyword">const</span> owner = <span class="hl-builtin">StateAPI</span>.<span class="hl-function">getBlockState</span>(block, "owner", "none");
+  <span class="hl-keyword">if</span> (owner === <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getUUID</span>(player)) {
+    <span class="hl-comment">// Player owns this block</span>
+  }
+}</code></pre>
+
+<!-- ODM GEAR -->
+<span class="section-anchor" id="odm-gear"></span>
+<h2>ODM Gear — Full Example</h2>
+
+<p>A full Attack on Titan inspired movement system with grappling hooks and gas boost.</p>
+
+<h3>Item Definition</h3>
+
+<pre><code>{
+  "id": "breeze:odm_gear",
+  "material": "SHEARS",
+  "name": "&lt;gradient:#b7d5e5:#f5fbff&gt;&lt;bold&gt;ODM Gear&lt;/bold&gt;&lt;/gradient&gt;",
+  "lore": [
+    "",
+    "&lt;gradient:#dff7ff:#8ed8ed&gt;&lt;bold&gt;Gas Canister&lt;/bold&gt;&lt;/gradient&gt;",
+    "&lt;gray&gt;Gas Level: &lt;white&gt;100%"
+  ],
+  "customModelData": 1001,
+  "recipe": {
+    "type": "shaped",
+    "amount": 1,
+    "shape": ["IGI", "ISI", "L L"],
+    "key": {
+      "I": "IRON_INGOT",
+      "G": "breeze:gas_canister",
+      "S": "SHEARS",
+      "L": "LEATHER"
+    }
+  }
+}</code></pre>
+
+<h3>Mechanics Script</h3>
+
+<pre><code><span class="hl-keyword">const</span> GRAPPLE_SPEED = <span class="hl-number">1.8</span>;
+<span class="hl-keyword">const</span> GAS_BOOST = <span class="hl-number">2.5</span>;
+<span class="hl-keyword">const</span> GAS_DRAIN_PER_TICK = <span class="hl-number">0.5</span>;
+<span class="hl-keyword">const</span> MAX_GAS = <span class="hl-number">100</span>;
+
+<span class="hl-keyword">function</span> <span class="hl-function">getGasLevel</span>(item) {
+    <span class="hl-keyword">const</span> stored = <span class="hl-builtin">StateAPI</span>.<span class="hl-function">getItemState</span>(item, "odm_gas", <span class="hl-builtin">String</span>(MAX_GAS));
+    <span class="hl-keyword">return</span> <span class="hl-builtin">Math</span>.<span class="hl-function">min</span>(MAX_GAS, <span class="hl-builtin">Math</span>.<span class="hl-function">max</span>(<span class="hl-number">0</span>, <span class="hl-builtin">parseFloat</span>(stored)));
+}
+
+<span class="hl-keyword">function</span> <span class="hl-function">setGasLevel</span>(item, level) {
+    <span class="hl-keyword">const</span> clamped = <span class="hl-builtin">Math</span>.<span class="hl-function">min</span>(MAX_GAS, <span class="hl-builtin">Math</span>.<span class="hl-function">max</span>(<span class="hl-number">0</span>, level));
+    <span class="hl-builtin">StateAPI</span>.<span class="hl-function">setItemState</span>(item, "odm_gas", <span class="hl-builtin">String</span>(clamped));
+    <span class="hl-function">updateGasLore</span>(item, clamped);
+}
+
+<span class="hl-keyword">function</span> <span class="hl-function">updateGasLore</span>(item, level) {
+    <span class="hl-keyword">const</span> pct = (level / MAX_GAS) * <span class="hl-number">100</span>;
+    <span class="hl-keyword">const</span> color = pct > <span class="hl-number">50</span> ? <span class="hl-string">"&lt;green&gt;"</span> : (pct > <span class="hl-number">25</span> ? <span class="hl-string">"&lt;gold&gt;"</span> : <span class="hl-string">"&lt;red&gt;"</span>);
+    <span class="hl-builtin">ItemAPI</span>.<span class="hl-function">modifyLore</span>(item, [
+        "",
+        <span class="hl-string">"&lt;gradient:#dff7ff:#8ed8ed&gt;&lt;bold&gt;Gas Canister&lt;/bold&gt;&lt;/gradient&gt;"</span>,
+        <span class="hl-string">"&lt;gray&gt;Gas Level: "</span> + color + <span class="hl-builtin">Math</span>.<span class="hl-function">floor</span>(pct) + <span class="hl-string">"%"</span>
+    ]);
+}
+
+<span class="hl-builtin">ServerAPI</span>.<span class="hl-function">onEvent</span>(<span class="hl-string">"player_interact"</span>, <span class="hl-keyword">event</span> => {
+    <span class="hl-keyword">const</span> player = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">getEventPlayer</span>(event);
+    <span class="hl-keyword">const</span> item = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">getEventItem</span>(event);
+    <span class="hl-keyword">if</span> (<span class="hl-builtin">ItemAPI</span>.<span class="hl-function">getCustomId</span>(item) !== <span class="hl-string">"breeze:odm_gear"</span>) <span class="hl-keyword">return</span>;
+    <span class="hl-keyword">const</span> action = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">getEventAction</span>(event);
+    <span class="hl-keyword">if</span> (!action.<span class="hl-function">includes</span>(<span class="hl-string">"RIGHT_CLICK"</span>)) <span class="hl-keyword">return</span>;
+
+    <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">cancelEvent</span>(event);
+
+    <span class="hl-keyword">if</span> (<span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getLevel</span>(player) &lt; <span class="hl-number">1</span>) {
+        <span class="hl-builtin">UI_API</span>.<span class="hl-function">sendMessage</span>(player, <span class="hl-string">"&lt;red&gt;Need 1 XP level to boost!&lt;/red&gt;"</span>);
+        <span class="hl-keyword">return</span>;
+    }
+
+    <span class="hl-keyword">const</span> gas = <span class="hl-function">getGasLevel</span>(item);
+    <span class="hl-keyword">if</span> (gas &lt;= <span class="hl-number">0</span>) {
+        <span class="hl-builtin">UI_API</span>.<span class="hl-function">sendMessage</span>(player, <span class="hl-string">"&lt;red&gt;Gas canister is empty!&lt;/red&gt;"</span>);
+        <span class="hl-keyword">return</span>;
+    }
+
+    <span class="hl-keyword">const</span> yaw = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getYaw</span>(player);
+    <span class="hl-keyword">const</span> pitch = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getPitch</span>(player);
+    <span class="hl-keyword">const</span> radYaw = yaw * <span class="hl-builtin">Math</span>.PI / <span class="hl-number">180</span>;
+    <span class="hl-keyword">const</span> radPitch = pitch * <span class="hl-builtin">Math</span>.PI / <span class="hl-number">180</span>;
+    <span class="hl-keyword">const</span> dx = -<span class="hl-builtin">Math</span>.<span class="hl-function">sin</span>(radYaw) * <span class="hl-builtin">Math</span>.<span class="hl-function">cos</span>(radPitch) * GAS_BOOST;
+    <span class="hl-keyword">const</span> dy = -<span class="hl-builtin">Math</span>.<span class="hl-function">sin</span>(radPitch) * GAS_BOOST;
+    <span class="hl-keyword">const</span> dz = <span class="hl-builtin">Math</span>.<span class="hl-function">cos</span>(radYaw) * <span class="hl-builtin">Math</span>.<span class="hl-function">cos</span>(radPitch) * GAS_BOOST;
+
+    <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">setVelocity</span>(player, dx, dy, dz);
+    <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">setLevel</span>(player, <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getLevel</span>(player) - <span class="hl-number">1</span>);
+
+    <span class="hl-keyword">const</span> loc = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getLocation</span>(player);
+    <span class="hl-builtin">WorldAPI</span>.<span class="hl-function">spawnParticle</span>(loc, <span class="hl-string">"CLOUD"</span>, <span class="hl-number">20</span>, <span class="hl-number">0.3</span>, <span class="hl-number">0.3</span>, <span class="hl-number">0.3</span>, <span class="hl-number">0.3</span>);
+    <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">playSound</span>(player, <span class="hl-string">"entity_firework_rocket_blast"</span>, <span class="hl-number">0.6</span>, <span class="hl-number">1.2</span>);
+
+    <span class="hl-function">setGasLevel</span>(item, gas - <span class="hl-number">5</span>);
+
+    <span class="hl-comment">// Continuous gas drain while airborne</span>
+    <span class="hl-keyword">const</span> drainTask = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">setInterval</span>(() => {
+        <span class="hl-keyword">if</span> (<span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">isOnGround</span>(player) || <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">isFlying</span>(player)) {
+            <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">cancelTask</span>(drainTask);
+            <span class="hl-keyword">return</span>;
+        }
+
+        <span class="hl-keyword">const</span> held = <span class="hl-builtin">ItemAPI</span>.<span class="hl-function">getItemInHand</span>(player);
+        <span class="hl-keyword">if</span> (<span class="hl-builtin">ItemAPI</span>.<span class="hl-function">getCustomId</span>(held) !== <span class="hl-string">"breeze:odm_gear"</span>) {
+            <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">cancelTask</span>(drainTask);
+            <span class="hl-keyword">return</span>;
+        }
+
+        <span class="hl-keyword">let</span> remaining = <span class="hl-function">getGasLevel</span>(held);
+        <span class="hl-keyword">if</span> (remaining &lt;= <span class="hl-number">0</span>) {
+            <span class="hl-builtin">UI_API</span>.<span class="hl-function">sendMessage</span>(player, <span class="hl-string">"&lt;red&gt;Gas depleted!&lt;/red&gt;"</span>);
+            <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">cancelTask</span>(drainTask);
+            <span class="hl-keyword">return</span>;
+        }
+
+        remaining = <span class="hl-builtin">Math</span>.<span class="hl-function">max</span>(<span class="hl-number">0</span>, remaining - GAS_DRAIN_PER_TICK);
+        <span class="hl-function">setGasLevel</span>(held, remaining);
+    }, <span class="hl-number">5</span>);
+});
+
+<span class="hl-comment">// Grapple hook on left click</span>
+<span class="hl-builtin">ServerAPI</span>.<span class="hl-function">onEvent</span>(<span class="hl-string">"player_interact"</span>, <span class="hl-keyword">event</span> => {
+    <span class="hl-keyword">const</span> player = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">getEventPlayer</span>(event);
+    <span class="hl-keyword">const</span> target = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getRayTraceBlock</span>(player, <span class="hl-number">80</span>);
+    <span class="hl-keyword">if</span> (target === <span class="hl-literal">null</span>) {
+        <span class="hl-builtin">UI_API</span>.<span class="hl-function">sendMessage</span>(player, <span class="hl-string">"&lt;red&gt;No block in range!&lt;/red&gt;"</span>);
+        <span class="hl-keyword">return</span>;
+    }
+    <span class="hl-comment">// ... grapple logic ...</span>
+});</code></pre>
+
+<!-- CHRONO ANCHOR -->
+<span class="section-anchor" id="chrono-anchor"></span>
+<h2>Chrono Anchor — Full Example</h2>
+
+<p>A personal time-rewind mechanic. Place an anchor to save your state, then activate it to return.</p>
+
+<h3>Item Definition</h3>
+
+<pre><code>{
+  "id": "breeze:chrono_anchor",
+  "material": "ENDER_EYE",
+  "name": "&lt;gradient:#d4a2ff:#b57eff&gt;&lt;bold&gt;Chrono Anchor&lt;/bold&gt;&lt;/gradient&gt;",
+  "lore": [
+    "&lt;gray&gt;Right-click a block to set anchor",
+    "&lt;gray&gt;Right-click air to rewind"
+  ],
+  "customModelData": 1003,
+  "recipe": {
+    "type": "shaped",
+    "shape": [" E ", "ECE", " E "],
+    "key": {
+      "E": "ENDER_EYE",
+      "C": "CLOCK"
+    }
+  }
+}</code></pre>
+
+<h3>Mechanics Script</h3>
+
+<pre><code><span class="hl-keyword">const</span> ANCHOR_PREFIX = "chrono_";
+
+<span class="hl-builtin">ServerAPI</span>.<span class="hl-function">onEvent</span>(<span class="hl-string">"player_interact"</span>, <span class="hl-keyword">event</span> => {
+    <span class="hl-keyword">const</span> player = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">getEventPlayer</span>(event);
+    <span class="hl-keyword">const</span> item = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">getEventItem</span>(event);
+    <span class="hl-keyword">if</span> (<span class="hl-builtin">ItemAPI</span>.<span class="hl-function">getCustomId</span>(item) !== <span class="hl-string">"breeze:chrono_anchor"</span>) <span class="hl-keyword">return</span>;
+    <span class="hl-keyword">const</span> action = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">getEventAction</span>(event);
+    <span class="hl-keyword">if</span> (!action.<span class="hl-function">includes</span>(<span class="hl-string">"RIGHT_CLICK"</span>)) <span class="hl-keyword">return</span>;
+
+    <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">cancelEvent</span>(event);
+
+    <span class="hl-keyword">if</span> (action === <span class="hl-string">"RIGHT_CLICK_BLOCK"</span>) {
+        <span class="hl-comment">// Place anchor — save player state</span>
+        <span class="hl-keyword">const</span> block = <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getRayTraceBlock</span>(player, <span class="hl-number">10</span>);
+        <span class="hl-keyword">if</span> (block === <span class="hl-literal">null</span>) <span class="hl-keyword">return</span>;
+
+        <span class="hl-keyword">const</span> loc = <span class="hl-builtin">WorldAPI</span>.<span class="hl-function">getBlockLocation</span>(block);
+        <span class="hl-keyword">const</span> x = <span class="hl-builtin">WorldAPI</span>.<span class="hl-function">getLocationX</span>(loc);
+        <span class="hl-keyword">const</span> y = <span class="hl-builtin">WorldAPI</span>.<span class="hl-function">getLocationY</span>(loc) + <span class="hl-number">1</span>;
+        <span class="hl-keyword">const</span> z = <span class="hl-builtin">WorldAPI</span>.<span class="hl-function">getLocationZ</span>(loc);
+
+        <span class="hl-builtin">StateAPI</span>.<span class="hl-function">setPlayerState</span>(player, ANCHOR_PREFIX + <span class="hl-string">"world"</span>, <span class="hl-builtin">WorldAPI</span>.<span class="hl-function">getLocationWorld</span>(loc));
+        <span class="hl-builtin">StateAPI</span>.<span class="hl-function">setPlayerState</span>(player, ANCHOR_PREFIX + <span class="hl-string">"x"</span>, <span class="hl-builtin">String</span>(x));
+        <span class="hl-builtin">StateAPI</span>.<span class="hl-function">setPlayerState</span>(player, ANCHOR_PREFIX + <span class="hl-string">"y"</span>, <span class="hl-builtin">String</span>(y));
+        <span class="hl-builtin">StateAPI</span>.<span class="hl-function">setPlayerState</span>(player, ANCHOR_PREFIX + <span class="hl-string">"z"</span>, <span class="hl-builtin">String</span>(z));
+        <span class="hl-builtin">StateAPI</span>.<span class="hl-function">setPlayerState</span>(player, ANCHOR_PREFIX + <span class="hl-string">"health"</span>, <span class="hl-builtin">String</span>(<span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getHealth</span>(player)));
+        <span class="hl-builtin">StateAPI</span>.<span class="hl-function">setPlayerState</span>(player, ANCHOR_PREFIX + <span class="hl-string">"food"</span>, <span class="hl-builtin">String</span>(<span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">getFood</span>(player)));
+
+        <span class="hl-builtin">WorldAPI</span>.<span class="hl-function">spawnParticle</span>(loc, <span class="hl-string">"PORTAL"</span>, <span class="hl-number">30</span>, <span class="hl-number">0.5</span>, <span class="hl-number">0.5</span>, <span class="hl-number">0.5</span>, <span class="hl-number">1</span>);
+        <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">playSound</span>(player, <span class="hl-string">"block_end_portal_frame_fill"</span>, <span class="hl-number">0.8</span>, <span class="hl-number">1.0</span>);
+        <span class="hl-builtin">UI_API</span>.<span class="hl-function">sendMessage</span>(player, <span class="hl-string">"&lt;light_purple&gt;Chrono Anchor placed!&lt;/light_purple&gt;"</span>);
+
+    } <span class="hl-keyword">else</span> <span class="hl-keyword">if</span> (action === <span class="hl-string">"RIGHT_CLICK_AIR"</span>) {
+        <span class="hl-comment">// Rewind to anchor</span>
+        <span class="hl-keyword">const</span> wx = <span class="hl-builtin">StateAPI</span>.<span class="hl-function">getPlayerState</span>(player, ANCHOR_PREFIX + <span class="hl-string">"x"</span>, <span class="hl-literal">null</span>);
+        <span class="hl-keyword">if</span> (wx === <span class="hl-literal">null</span>) {
+            <span class="hl-builtin">UI_API</span>.<span class="hl-function">sendMessage</span>(player, <span class="hl-string">"&lt;red&gt;No anchor set!&lt;/red&gt;"</span>);
+            <span class="hl-keyword">return</span>;
+        }
+
+        <span class="hl-keyword">const</span> world = <span class="hl-builtin">StateAPI</span>.<span class="hl-function">getPlayerState</span>(player, ANCHOR_PREFIX + <span class="hl-string">"world"</span>, <span class="hl-string">"world"</span>);
+        <span class="hl-keyword">const</span> x = <span class="hl-builtin">parseFloat</span>(wx);
+        <span class="hl-keyword">const</span> y = <span class="hl-builtin">parseFloat</span>(<span class="hl-builtin">StateAPI</span>.<span class="hl-function">getPlayerState</span>(player, ANCHOR_PREFIX + <span class="hl-string">"y"</span>, <span class="hl-string">"0"</span>));
+        <span class="hl-keyword">const</span> z = <span class="hl-builtin">parseFloat</span>(<span class="hl-builtin">StateAPI</span>.<span class="hl-function">getPlayerState</span>(player, ANCHOR_PREFIX + <span class="hl-string">"z"</span>, <span class="hl-string">"0"</span>));
+        <span class="hl-keyword">const</span> health = <span class="hl-builtin">parseFloat</span>(<span class="hl-builtin">StateAPI</span>.<span class="hl-function">getPlayerState</span>(player, ANCHOR_PREFIX + <span class="hl-string">"health"</span>, <span class="hl-string">"20"</span>));
+        <span class="hl-keyword">const</span> food = <span class="hl-builtin">parseInt</span>(<span class="hl-builtin">StateAPI</span>.<span class="hl-function">getPlayerState</span>(player, ANCHOR_PREFIX + <span class="hl-string">"food"</span>, <span class="hl-string">"20"</span>));
+
+        <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">teleport</span>(player, x, y, z, world);
+        <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">setHealth</span>(player, health);
+        <span class="hl-builtin">PlayerAPI</span>.<span class="hl-function">setFood</span>(player, food);
+
+        <span class="hl-builtin">WorldAPI</span>.<span class="hl-function">spawnParticle</span>(<span class="hl-builtin">WorldAPI</span>.<span class="hl-function">createLocation</span>(world, x, y, z), <span class="hl-string">"REVOTE"</span>, <span class="hl-number">50</span>, <span class="hl-number">0.5</span>, <span class="hl-number">1</span>, <span class="hl-number">0.5</span>, <span class="hl-number">0.5</span>);
+        <span class="hl-builtin">UI_API</span>.<span class="hl-function">sendTitle</span>(player, <span class="hl-string">""</span>, <span class="hl-string">"&lt;yellow&gt;★ Rewind ★&lt;/yellow&gt;"</span>, <span class="hl-number">5</span>, <span class="hl-number">15</span>, <span class="hl-number">5</span>);
+
+        <span class="hl-comment">// Clean up anchor</span>
+        [<span class="hl-string">"world"</span>, <span class="hl-string">"x"</span>, <span class="hl-string">"y"</span>, <span class="hl-string">"z"</span>, <span class="hl-string">"health"</span>, <span class="hl-string">"food"</span>].<span class="hl-function">forEach</span>(key => {
+            <span class="hl-builtin">StateAPI</span>.<span class="hl-function">removePlayerState</span>(player, ANCHOR_PREFIX + key);
+        });
+    }
+});</code></pre>
+
+<!-- EVENTS -->
+<span class="section-anchor" id="events-reference"></span>
+<h2>Events Reference</h2>
+
+<h3>Built-in Event Aliases</h3>
+
+<table>
+  <thead>
+    <tr><th>Alias</th><th>Bukkit Class</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>player_join</code></td><td><code>PlayerJoinEvent</code></td><td>Player connects to the server</td></tr>
+    <tr><td><code>player_quit</code></td><td><code>PlayerQuitEvent</code></td><td>Player disconnects</td></tr>
+    <tr><td><code>player_interact</code></td><td><code>PlayerInteractEvent</code></td><td>Player right/left clicks</td></tr>
+  </tbody>
+</table>
+
+<h3>Common Bukkit Events</h3>
+
+<table>
+  <thead>
+    <tr><th>Full Class Path</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>org.bukkit.event.player.PlayerInteractEvent</code></td><td>Player interacts with a block or air</td></tr>
+    <tr><td><code>org.bukkit.event.player.PlayerJoinEvent</code></td><td>Player joins the server</td></tr>
+    <tr><td><code>org.bukkit.event.player.PlayerQuitEvent</code></td><td>Player leaves the server</td></tr>
+    <tr><td><code>org.bukkit.event.player.PlayerMoveEvent</code></td><td>Player moves</td></tr>
+    <tr><td><code>org.bukkit.event.player.PlayerToggleSneakEvent</code></td><td>Player starts/stops sneaking</td></tr>
+    <tr><td><code>org.bukkit.event.entity.EntityDamageEvent</code></td><td>Entity takes damage</td></tr>
+    <tr><td><code>org.bukkit.event.entity.EntityDeathEvent</code></td><td>Entity dies</td></tr>
+    <tr><td><code>org.bukkit.event.block.BlockBreakEvent</code></td><td>Block is broken</td></tr>
+    <tr><td><code>org.bukkit.event.block.BlockPlaceEvent</code></td><td>Block is placed</td></tr>
+    <tr><td><code>org.bukkit.event.inventory.InventoryClickEvent</code></td><td>Inventory is clicked</td></tr>
+    <tr><td><code>org.bukkit.event.entity.ProjectileHitEvent</code></td><td>Projectile hits something</td></tr>
+    <tr><td><code>org.bukkit.event.entity.FoodLevelChangeEvent</code></td><td>Player food changes</td></tr>
+  </tbody>
+</table>
+
+<pre><code><span class="hl-comment">// Using full class paths</span>
+<span class="hl-builtin">ServerAPI</span>.<span class="hl-function">onEvent</span>(<span class="hl-string">"org.bukkit.event.player.PlayerMoveEvent"</span>, <span class="hl-keyword">event</span> => {
+    <span class="hl-keyword">const</span> player = <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">getEventPlayer</span>(event);
+    <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">cancelEvent</span>(event);  <span class="hl-comment">// Freeze player</span>
+});
+
+<span class="hl-builtin">ServerAPI</span>.<span class="hl-function">onEvent</span>(<span class="hl-string">"org.bukkit.event.block.BlockBreakEvent"</span>, <span class="hl-keyword">event</span> => {
+    <span class="hl-builtin">ServerAPI</span>.<span class="hl-function">cancelEvent</span>(event);
+});</code></pre>
+
+<!-- COMMANDS -->
+<span class="section-anchor" id="commands"></span>
+<h2>Commands</h2>
+
+<table>
+  <thead>
+    <tr><th>Command</th><th>Alias</th><th>Description</th><th>Permission</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>/breezescript reload</code></td><td><code>/bs reload</code></td><td>Hot-reload all items and scripts</td><td><code>breezescript.reload</code></td></tr>
+    <tr><td><code>/breezescript items [page]</code></td><td><code>/bs items</code></td><td>Open admin item GUI</td><td><code>breezescript.items</code></td></tr>
+  </tbody>
+</table>
+
+<h3>/bs reload</h3>
+<p>Validates and reloads all items and scripts atomically. If validation fails, the old runtime stays active and errors are reported.</p>
+
+<pre><code>/bs reload</code></pre>
+
+<h3>/bs items [page]</h3>
+<p>Opens a paginated GUI showing all registered custom items. Click to get 1, shift-click for a full stack.</p>
+
+<pre><code>/bs items       <span class="hl-comment">// Open page 1</span>
+/bs items 3     <span class="hl-comment">// Open page 3</span></code></pre>
+
+<!-- PERMISSIONS -->
+<span class="section-anchor" id="permissions"></span>
+<h2>Permissions</h2>
+
+<table>
+  <thead>
+    <tr><th>Permission</th><th>Default</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>breezescript.reload</code></td><td><code>op</code></td><td>Reload BreezeScript items and scripts</td></tr>
+    <tr><td><code>breezescript.items</code></td><td><code>op</code></td><td>Open the admin item menu</td></tr>
+  </tbody>
+</table>
+
+<!-- HOT RELOAD -->
+<span class="section-anchor" id="hot-reload"></span>
+<h2>Hot Reload</h2>
+
+<p>BreezeScript uses a <strong>prepare-then-swap</strong> pattern for safe hot reloading:</p>
+
+<ol>
+  <li><strong>Validation Phase</strong> — All item JSON files are parsed, materials validated, recipe ingredients checked. All script files are syntax-checked by GraalJS. If ANY file fails validation, the reload is aborted.</li>
+  <li><strong>Recipe Registration</strong> — Old recipes are removed, new recipes are registered atomically. If any recipe fails, the operation rolls back.</li>
+  <li><strong>Runtime Swap</strong> — Old script contexts are discarded, new contexts are created and made active. Timers and event listeners are automatically cleaned up.</li>
+</ol>
+
+<pre><code>/bs reload</code></pre>
+
+<p>Example files auto-install on first run (existing files are backed up).</p>
+
+<!-- DOWNLOAD -->
+<div class="download-section">
+  <div class="download-section-text">
+    <h3>Download Markdown Version</h3>
+    <p>Get the full documentation as a plain Markdown file for offline reading or version control.</p>
+  </div>
+  <a class="btn-download" href="breezescript.md" download style="flex-shrink:0;">
+    <svg viewBox="0 0 16 16" fill="currentColor" width="18" height="18"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
+    Download breezescript.md
+  </a>
+</div>
+
+</main>
+
+<script>
+// Mobile menu toggle
+const menuBtn = document.getElementById('menuBtn');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+
+menuBtn.addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+});
+
+overlay.addEventListener('click', () => {
+  sidebar.classList.remove('open');
+  overlay.classList.remove('show');
+});
+
+// Active link tracking
+const links = document.querySelectorAll('.sidebar-link');
+const sections = [];
+
+document.querySelectorAll('.section-anchor').forEach(anchor => {
+  const id = anchor.getAttribute('id');
+  const link = document.querySelector(`.sidebar-link[href="#${id}"]`);
+  if (link) {
+    sections.push({ id, link });
+  }
+});
+
+function updateActiveLink() {
+  let current = null;
+  const scrollY = window.scrollY + 80;
+
+  sections.forEach(({ id, link }) => {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= scrollY) {
+      current = link;
+    }
+  });
+
+  links.forEach(l => l.classList.remove('active'));
+  if (current) current.classList.add('active');
+}
+
+window.addEventListener('scroll', updateActiveLink);
+window.addEventListener('load', updateActiveLink);
+
+// Close sidebar on link click (mobile)
+links.forEach(link => {
+  link.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('show');
+  });
+});
+</script>
+
+</body>
+</html>
